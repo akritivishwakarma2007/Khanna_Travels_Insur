@@ -1,0 +1,361 @@
+{
+  "input": {
+    "dob": "1952-03-10",
+    "departureDate": "2026-12-01",
+    "returnDate": "2027-01-20",
+    "region": "Excluding",
+    "coverage": 50000,
+    "customerName": "Kishore Khanna",
+    "departureCountry": "India",
+    "arrivalCountry": "Dubai",
+    "travellingCountry": "Dubai",
+    "medicalOption": "all",
+    "durationOption": "all"
+  },
+  "expected": {
+    "customerName": "Kishore Khanna",
+    "dob": "1952-03-10",
+    "age": 74,
+    "departureCountry": "India",
+    "arrivalCountry": "Dubai",
+    "travellingCountry": "Dubai",
+    "departureDate": "2026-12-01",
+    "returnDate": "2027-01-20",
+    "travelDays": 51,
+    "defaultActiveCoverage": 50000,
+    "coverageRequested": 50000,
+    "region": "Excluding",
+    "medicalOption": "all",
+    "durationOption": "all",
+    "resultsSummary": {
+      "totalCompaniesMatched": 3,
+      "totalCompaniesAvailable": 3,
+      "lowestPremium": 7165,
+      "highestPremium": 12097,
+      "averagePremium": 8990
+    },
+    "coverageStats": {
+      "50000": {
+        "matchedPlansCount": 3,
+        "matchedCompaniesCount": 2,
+        "unmatchedCompaniesCount": 1
+      },
+      "75000": {
+        "matchedPlansCount": 1,
+        "matchedCompaniesCount": 1,
+        "unmatchedCompaniesCount": 2
+      },
+      "100000": {
+        "matchedPlansCount": 0,
+        "matchedCompaniesCount": 0,
+        "unmatchedCompaniesCount": 3
+      },
+      "150000": {
+        "matchedPlansCount": 1,
+        "matchedCompaniesCount": 1,
+        "unmatchedCompaniesCount": 2
+      },
+      "200000": {
+        "matchedPlansCount": 0,
+        "matchedCompaniesCount": 0,
+        "unmatchedCompaniesCount": 3
+      },
+      "250000": {
+        "matchedPlansCount": 1,
+        "matchedCompaniesCount": 1,
+        "unmatchedCompaniesCount": 2
+      },
+      "300000": {
+        "matchedPlansCount": 1,
+        "matchedCompaniesCount": 1,
+        "unmatchedCompaniesCount": 2
+      },
+      "500000": {
+        "matchedPlansCount": 1,
+        "matchedCompaniesCount": 1,
+        "unmatchedCompaniesCount": 2
+      },
+      "600000": {
+        "matchedPlansCount": 1,
+        "matchedCompaniesCount": 1,
+        "unmatchedCompaniesCount": 2
+      },
+      "750000": {
+        "matchedPlansCount": 0,
+        "matchedCompaniesCount": 0,
+        "unmatchedCompaniesCount": 3
+      },
+      "1000000": {
+        "matchedPlansCount": 1,
+        "matchedCompaniesCount": 1,
+        "unmatchedCompaniesCount": 2
+      }
+    },
+    "groupedResults": {
+      "50000": [
+        {
+          "companyId": "comp_1",
+          "companyName": "Asego Travel LLP",
+          "planId": "plan_1_1",
+          "planName": "Value Pro",
+          "productLine": "",
+          "medicalCover": false,
+          "coverage": 50000,
+          "region": "Excluding",
+          "premium": 7165,
+          "currency": "INR",
+          "ageFrom": 71,
+          "ageTo": 80,
+          "daysFrom": 48,
+          "daysTo": 60,
+          "travelDays": 51,
+          "age": 74,
+          "isBestPrice": true
+        },
+        {
+          "companyId": "comp_2",
+          "companyName": "Bajaj Allianz",
+          "planId": "plan_2_3",
+          "planName": "Travel Prime Super Age - With Medical",
+          "productLine": "Super age 70+",
+          "medicalCover": true,
+          "coverage": 50000,
+          "region": "Excluding",
+          "premium": 8254,
+          "currency": "INR",
+          "ageFrom": 70,
+          "ageTo": 75,
+          "daysFrom": 48,
+          "daysTo": 60,
+          "travelDays": 51,
+          "age": 74
+        },
+        {
+          "companyId": "comp_2",
+          "companyName": "Bajaj Allianz",
+          "planId": "plan_2_5",
+          "planName": "Travel Prime Super Age - Without Medical (More Than 30 Days) - Revised",
+          "productLine": "Super age 70+",
+          "medicalCover": false,
+          "coverage": 50000,
+          "region": "Excluding",
+          "premium": 12097,
+          "currency": "INR",
+          "ageFrom": 71,
+          "ageTo": 75,
+          "daysFrom": 48,
+          "daysTo": 60,
+          "travelDays": 51,
+          "age": 74
+        }
+      ],
+      "75000": [
+        {
+          "companyId": "6b000ddf70735c09eaa685af",
+          "companyName": "ICICI Lombard",
+          "planId": "6b000e0070735c09eaa688c4",
+          "planName": "Value Pro",
+          "productLine": "Value Pro",
+          "medicalCover": true,
+          "coverage": 75000,
+          "region": "Excluding",
+          "premium": 7165,
+          "currency": "INR",
+          "ageFrom": 71,
+          "ageTo": 80,
+          "daysFrom": 48,
+          "daysTo": 60,
+          "travelDays": 51,
+          "age": 74,
+          "isBestPrice": true
+        }
+      ],
+      "100000": [],
+      "150000": [
+        {
+          "companyId": "6b000ddf70735c09eaa685af",
+          "companyName": "ICICI Lombard",
+          "planId": "6b000e0070735c09eaa688c4",
+          "planName": "Value Pro",
+          "productLine": "Value Pro",
+          "medicalCover": true,
+          "coverage": 150000,
+          "region": "Excluding",
+          "premium": 7686,
+          "currency": "INR",
+          "ageFrom": 71,
+          "ageTo": 80,
+          "daysFrom": 48,
+          "daysTo": 60,
+          "travelDays": 51,
+          "age": 74,
+          "isBestPrice": true
+        }
+      ],
+      "200000": [],
+      "250000": [
+        {
+          "companyId": "comp_1",
+          "companyName": "Asego Travel LLP",
+          "planId": "plan_1_1",
+          "planName": "Value Pro",
+          "productLine": "",
+          "medicalCover": false,
+          "coverage": 250000,
+          "region": "Excluding",
+          "premium": 8383,
+          "currency": "INR",
+          "ageFrom": 71,
+          "ageTo": 80,
+          "daysFrom": 48,
+          "daysTo": 60,
+          "travelDays": 51,
+          "age": 74,
+          "isBestPrice": true
+        }
+      ],
+      "300000": [
+        {
+          "companyId": "6b000ddf70735c09eaa685af",
+          "companyName": "ICICI Lombard",
+          "planId": "6b000e0070735c09eaa688c4",
+          "planName": "Value Pro",
+          "productLine": "Value Pro",
+          "medicalCover": true,
+          "coverage": 300000,
+          "region": "Excluding",
+          "premium": 8383,
+          "currency": "INR",
+          "ageFrom": 71,
+          "ageTo": 80,
+          "daysFrom": 48,
+          "daysTo": 60,
+          "travelDays": 51,
+          "age": 74,
+          "isBestPrice": true
+        }
+      ],
+      "500000": [
+        {
+          "companyId": "comp_1",
+          "companyName": "Asego Travel LLP",
+          "planId": "plan_1_1",
+          "planName": "Value Pro",
+          "productLine": "",
+          "medicalCover": false,
+          "coverage": 500000,
+          "region": "Excluding",
+          "premium": 9808,
+          "currency": "INR",
+          "ageFrom": 71,
+          "ageTo": 80,
+          "daysFrom": 48,
+          "daysTo": 60,
+          "travelDays": 51,
+          "age": 74,
+          "isBestPrice": true
+        }
+      ],
+      "600000": [
+        {
+          "companyId": "6b000ddf70735c09eaa685af",
+          "companyName": "ICICI Lombard",
+          "planId": "6b000e0070735c09eaa688c4",
+          "planName": "Value Pro",
+          "productLine": "Value Pro",
+          "medicalCover": true,
+          "coverage": 600000,
+          "region": "Excluding",
+          "premium": 9809,
+          "currency": "INR",
+          "ageFrom": 71,
+          "ageTo": 80,
+          "daysFrom": 48,
+          "daysTo": 60,
+          "travelDays": 51,
+          "age": 74,
+          "isBestPrice": true
+        }
+      ],
+      "750000": [],
+      "1000000": [
+        {
+          "companyId": "6b000ddf70735c09eaa685af",
+          "companyName": "ICICI Lombard",
+          "planId": "6b000e0070735c09eaa688c4",
+          "planName": "Value Pro",
+          "productLine": "Value Pro",
+          "medicalCover": true,
+          "coverage": 1000000,
+          "region": "Excluding",
+          "premium": 11146,
+          "currency": "INR",
+          "ageFrom": 71,
+          "ageTo": 80,
+          "daysFrom": 48,
+          "daysTo": 60,
+          "travelDays": 51,
+          "age": 74,
+          "isBestPrice": true
+        }
+      ]
+    },
+    "results": [
+      {
+        "companyId": "comp_1",
+        "companyName": "Asego Travel LLP",
+        "planId": "plan_1_1",
+        "planName": "Value Pro",
+        "productLine": "",
+        "medicalCover": false,
+        "coverage": 50000,
+        "region": "Excluding",
+        "premium": 7165,
+        "currency": "INR",
+        "ageFrom": 71,
+        "ageTo": 80,
+        "daysFrom": 48,
+        "daysTo": 60,
+        "travelDays": 51,
+        "age": 74,
+        "isBestPrice": true
+      },
+      {
+        "companyId": "comp_2",
+        "companyName": "Bajaj Allianz",
+        "planId": "plan_2_3",
+        "planName": "Travel Prime Super Age - With Medical",
+        "productLine": "Super age 70+",
+        "medicalCover": true,
+        "coverage": 50000,
+        "region": "Excluding",
+        "premium": 8254,
+        "currency": "INR",
+        "ageFrom": 70,
+        "ageTo": 75,
+        "daysFrom": 48,
+        "daysTo": 60,
+        "travelDays": 51,
+        "age": 74
+      },
+      {
+        "companyId": "comp_2",
+        "companyName": "Bajaj Allianz",
+        "planId": "plan_2_5",
+        "planName": "Travel Prime Super Age - Without Medical (More Than 30 Days) - Revised",
+        "productLine": "Super age 70+",
+        "medicalCover": false,
+        "coverage": 50000,
+        "region": "Excluding",
+        "premium": 12097,
+        "currency": "INR",
+        "ageFrom": 71,
+        "ageTo": 75,
+        "daysFrom": 48,
+        "daysTo": 60,
+        "travelDays": 51,
+        "age": 74
+      }
+    ]
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "input": {
+    "dob": "1950-01-01",
+    "departureDate": "2026-12-01",
+    "returnDate": "2026-12-15",
+    "region": "Excluding",
+    "coverage": 50000,
+    "customerName": "Shanti Devi",
+    "departureCountry": "India",
+    "arrivalCountry": "Thailand",
+    "travellingCountry": "Thailand",
+    "medicalOption": "with_medical",
+    "durationOption": "all"
+  },
+  "expected": {
+    "customerName": "Shanti Devi",
+    "dob": "1950-01-01",
+    "age": 76,
+    "departureCountry": "India",
+    "arrivalCountry": "Thailand",
+    "travellingCountry": "Thailand",
+    "departureDate": "2026-12-01",
+    "returnDate": "2026-12-15",
+    "travelDays": 15,
+    "defaultActiveCoverage": 50000,
+    "coverageRequested": 50000,
+    "region": "Excluding",
+    "medicalOption": "with_medical",
+    "durationOption": "all",
+    "resultsSummary": {
+      "totalCompaniesMatched": 2,
+      "totalCompaniesAvailable": 3,
+      "lowestPremium": 3365,
+      "highestPremium": 6513,
+      "averagePremium": 4939
+    },
+    "coverageStats": {
+      "50000": {
+        "matchedPlansCount": 1,
+        "matchedCompaniesCount": 1,
+        "unmatchedCompaniesCount": 2
+      },
+      "75000": {
+        "matchedPlansCount": 1,
+        "matchedCompaniesCount": 1,
+        "unmatchedCompaniesCount": 2
+      },
+      "100000": {
+        "matchedPlansCount": 0,
+        "matchedCompaniesCount": 0,
+        "unmatchedCompaniesCount": 3
+      },
+      "150000": {
+        "matchedPlansCount": 1,
+        "matchedCompaniesCount": 1,
+        "unmatchedCompaniesCount": 2
+      },
+      "200000": {
+        "matchedPlansCount": 0,
+        "matchedCompaniesCount": 0,
+        "unmatchedCompaniesCount": 3
+      },
+      "250000": {
+        "matchedPlansCount": 0,
+        "matchedCompaniesCount": 0,
+        "unmatchedCompaniesCount": 3
+      },
+      "300000": {
+        "matchedPlansCount": 1,
+        "matchedCompaniesCount": 1,
+        "unmatchedCompaniesCount": 2
+      },
+      "500000": {
+        "matchedPlansCount": 0,
+        "matchedCompaniesCount": 0,
+        "unmatchedCompaniesCount": 3
+      },
+      "600000": {
+        "matchedPlansCount": 1,
+        "matchedCompaniesCount": 1,
+        "unmatchedCompaniesCount": 2
+      },
+      "750000": {
+        "matchedPlansCount": 0,
+        "matchedCompaniesCount": 0,
+        "unmatchedCompaniesCount": 3
+      },
+      "1000000": {
+        "matchedPlansCount": 1,
+        "matchedCompaniesCount": 1,
+        "unmatchedCompaniesCount": 2
+      }
+    },
+    "groupedResults": {
+      "50000": [
+        {
+          "companyId": "comp_2",
+          "companyName": "Bajaj Allianz",
+          "planId": "plan_2_3",
+          "planName": "Travel Prime Super Age - With Medical",
+          "productLine": "Super age 70+",
+          "medicalCover": true,
+          "coverage": 50000,
+          "region": "Excluding",
+          "premium": 5829,
+          "currency": "INR",
+          "ageFrom": 76,
+          "ageTo": 80,
+          "daysFrom": 15,
+          "daysTo": 21,
+          "travelDays": 15,
+          "age": 76,
+          "isBestPrice": true
+        }
+      ],
+      "75000": [
+        {
+          "companyId": "6b000ddf70735c09eaa685af",
+          "companyName": "ICICI Lombard",
+          "planId": "6b000e0070735c09eaa688c4",
+          "planName": "Value Pro",
+          "productLine": "Value Pro",
+          "medicalCover": true,
+          "coverage": 75000,
+          "region": "Excluding",
+          "premium": 3365,
+          "currency": "INR",
+          "ageFrom": 71,
+          "ageTo": 80,
+          "daysFrom": 15,
+          "daysTo": 21,
+          "travelDays": 15,
+          "age": 76,
+          "isBestPrice": true
+        }
+      ],
+      "100000": [],
+      "150000": [
+        {
+          "companyId": "6b000ddf70735c09eaa685af",
+          "companyName": "ICICI Lombard",
+          "planId": "6b000e0070735c09eaa688c4",
+          "planName": "Value Pro",
+          "productLine": "Value Pro",
+          "medicalCover": true,
+          "coverage": 150000,
+          "region": "Excluding",
+          "premium": 3610,
+          "currency": "INR",
+          "ageFrom": 71,
+          "ageTo": 80,
+          "daysFrom": 15,
+          "daysTo": 21,
+          "travelDays": 15,
+          "age": 76,
+          "isBestPrice": true
+        }
+      ],
+      "200000": [],
+      "250000": [],
+      "300000": [
+        {
+          "companyId": "6b000ddf70735c09eaa685af",
+          "companyName": "ICICI Lombard",
+          "planId": "6b000e0070735c09eaa688c4",
+          "planName": "Value Pro",
+          "productLine": "Value Pro",
+          "medicalCover": true,
+          "coverage": 300000,
+          "region": "Excluding",
+          "premium": 4585,
+          "currency": "INR",
+          "ageFrom": 71,
+          "ageTo": 80,
+          "daysFrom": 15,
+          "daysTo": 21,
+          "travelDays": 15,
+          "age": 76,
+          "isBestPrice": true
+        }
+      ],
+      "500000": [],
+      "600000": [
+        {
+          "companyId": "6b000ddf70735c09eaa685af",
+          "companyName": "ICICI Lombard",
+          "planId": "6b000e0070735c09eaa688c4",
+          "planName": "Value Pro",
+          "productLine": "Value Pro",
+          "medicalCover": true,
+          "coverage": 600000,
+          "region": "Excluding",
+          "premium": 5731,
+          "currency": "INR",
+          "ageFrom": 71,
+          "ageTo": 80,
+          "daysFrom": 15,
+          "daysTo": 21,
+          "travelDays": 15,
+          "age": 76,
+          "isBestPrice": true
+        }
+      ],
+      "750000": [],
+      "1000000": [
+        {
+          "companyId": "6b000ddf70735c09eaa685af",
+          "companyName": "ICICI Lombard",
+          "planId": "6b000e0070735c09eaa688c4",
+          "planName": "Value Pro",
+          "productLine": "Value Pro",
+          "medicalCover": true,
+          "coverage": 1000000,
+          "region": "Excluding",
+          "premium": 6513,
+          "currency": "INR",
+          "ageFrom": 71,
+          "ageTo": 80,
+          "daysFrom": 15,
+          "daysTo": 21,
+          "travelDays": 15,
+          "age": 76,
+          "isBestPrice": true
+        }
+      ]
+    },
+    "results": [
+      {
+        "companyId": "comp_2",
+        "companyName": "Bajaj Allianz",
+        "planId": "plan_2_3",
+        "planName": "Travel Prime Super Age - With Medical",
+        "productLine": "Super age 70+",
+        "medicalCover": true,
+        "coverage": 50000,
+        "region": "Excluding",
+        "premium": 5829,
+        "currency": "INR",
+        "ageFrom": 76,
+        "ageTo": 80,
+        "daysFrom": 15,
+        "daysTo": 21,
+        "travelDays": 15,
+        "age": 76,
+        "isBestPrice": true
+      }
+    ]
+  }
+}
