@@ -8,6 +8,22 @@
   <meta name="description"
     content="Khanna Travels — Compare travel insurance premiums across all insurers and plans. Enter trip details and get instant quotes grouped by coverage amount.">
 
+  <!-- Apply saved or system theme before first paint (prevents FOUC) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('kt_theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.style.colorScheme = theme;
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,6 +42,7 @@
   <link rel="stylesheet" href="css/issuePolicy.css?v=4.3">
   <link rel="stylesheet" href="css/savedQuotesAndPolicies.css?v=1.0">
   <link rel="stylesheet" href="css/print.css">
+  <link rel="stylesheet" href="css/theme.css?v=1.0">
 </head>
 
 <body>
@@ -182,7 +199,7 @@
   <script src="js/vendor/pdf.min.js"></script>
 
   <!-- ── App Bootstrap ───────────────────────────────────────────────────── -->
-  <script type="module" src="js/app.js?v=4.7"></script>
+  <script type="module" src="js/app.js?v=5.1"></script>
 
 </body>
 

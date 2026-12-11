@@ -189,74 +189,76 @@ export async function loginAdmin(emailOrPassword, passwordOrRemember = true, rem
     remember = typeof passwordOrRemember === 'boolean' ? passwordOrRemember : true;
   }
 
-  const isDefaultEmail = !reqEmail || reqEmail.toLowerCase() === 'admin@khannatravels.com';
-  const isDefaultPassword = reqPassword === 'khanna2026';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
+  let res;
 
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 2500); // 2.5s fast timeout
-
-    const res = await fetch(`${getApiBase()}/auth/login`, {
+    res = await fetch(`${getApiBase()}/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: reqEmail, password: reqPassword }),
       signal: controller.signal
     });
-    clearTimeout(timer);
-    const data = await res.json().catch(() => ({}));
-
-    if (res.ok && data.token) {
-      setAdminToken(data.token, remember);
-      const user = {
-        name: data.name || (reqEmail && reqEmail.includes('@') ? reqEmail.split('@')[0].replace(/[._]/g, ' ') : 'Khanna Agent'),
-        email: data.email || reqEmail || 'admin@khannatravels.com'
-      };
-      user.name = user.name.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-      setAdminUser(user, remember);
-      return data;
-    }
-
-    if (isDefaultEmail && isDefaultPassword) {
-      const offlineToken = 'offline_admin_token_' + Date.now();
-      setAdminToken(offlineToken, remember);
-      setAdminUser({ name: 'Khanna Agent', email: 'admin@khannatravels.com' }, remember);
-      return { success: true, token: offlineToken, offline: true };
-    }
-
-    throw new Error(data.error || 'Invalid administrator credentials');
   } catch (err) {
-    if (isDefaultEmail && isDefaultPassword) {
-      const offlineToken = 'offline_admin_token_' + Date.now();
-      setAdminToken(offlineToken, remember);
-      setAdminUser({ name: 'Khanna Agent', email: 'admin@khannatravels.com' }, remember);
-      return { success: true, token: offlineToken, offline: true };
+    if (err?.name === 'AbortError') {
+      throw new Error('Request timed out: server could not be reached. Please check your connection and try again.');
     }
-    throw new Error(err.message || 'Invalid email or password');
+    throw new Error('Unable to reach the server. Please make sure the server is running and try again.');
+  } finally {
+    clearTimeout(timer);
   }
+
+  const data = await res.json().catch(() => ({}));
+
+  if (res.ok && data.token) {
+    setAdminToken(data.token, remember);
+    const user = {
+      name: data.name || (reqEmail && reqEmail.includes('@') ? reqEmail.split('@')[0].replace(/[._]/g, ' ') : 'Khanna Agent'),
+      email: data.email || reqEmail || 'admin@khannatravels.com'
+    };
+    user.name = user.name.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+    setAdminUser(user, remember);
+    return data;
+  }
+
+  if (!res.ok) {
+    throw new Error(data.error || (res.status >= 500
+      ? `Server error (${res.status}) while signing in. Please try again.`
+      : 'Invalid administrator credentials'));
+  }
+
+  throw new Error(data.error || 'Login failed: server did not return an authentication token.');
 }
 
 export async function verifyAdminAuth() {
   const token = getAdminToken();
   if (!token) return { authenticated: false };
 
-  // Offline token verify
-  if (token.startsWith('offline_admin_token_')) {
-    return { authenticated: true, offline: true };
-  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
 
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 2000);
     const res = await fetch(`${getApiBase()}/auth/verify`, {
       headers: { 'Authorization': `Bearer ${token}` },
       signal: controller.signal
     });
-    clearTimeout(timer);
     const data = await res.json().catch(() => ({ authenticated: false }));
-    if (!data.authenticated) clearAdminToken();
+    if (!res.ok || !data.authenticated) {
+      clearAdminToken();
+      return { authenticated: false, error: data.error || null };
+    }
     return data;
-  } catch {
-    return { authenticated: true, offline: true };
+  } catch (err) {
+    return {
+      authenticated: false,
+      unreachable: true,
+      error: err?.name === 'AbortError'
+        ? 'Request timed out: server could not be reached.'
+        : 'Unable to reach the server to verify authentication.'
+    };
+  } finally {
+    clearTimeout(timer);
   }
 }
 

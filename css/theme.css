@@ -1,0 +1,609 @@
+/**
+ * css/theme.css
+ * Light & Dark theme CSS variables, account avatar dropdown styles,
+ * and dark-mode contrast rules across header, status pill, cards, tables, and inputs.
+ */
+
+/* ── 1. Theme Tokens (Light default & Explicit Dark) ───────────────────────── */
+:root,
+html[data-theme="light"] {
+  --bg:               #eef2f8;
+  --surface:          #ffffff;
+  --surface-subtle:   #f3f6fb;
+  --surface-elevated: #ffffff;
+  --text:             #14233f;
+  --text-muted:       #566883;
+  --border:           #dbe3ee;
+  --primary:          #17325f;
+  --primary-hover:    #20417a;
+  --primary-contrast: #ffffff;
+
+  --brand-navy:       #17325f;
+  --brand-red:        #d92d27;
+}
+
+html[data-theme="dark"] {
+  --bg:               #0b1220;
+  --surface:          #131c2e;
+  --surface-subtle:   #1a263c;
+  --surface-elevated: #192439;
+  --text:             #e2e8f0;
+  --text-muted:       #94a3b8;
+  --border:           #28354d;
+  --primary:          #60a5fa;
+  --primary-hover:    #3b82f6;
+  --primary-contrast: #0b1220;
+
+  /* Map existing design-system variables for seamless inheritance */
+  --page:             var(--bg);
+  --tint:             var(--surface-subtle);
+  --ink:              var(--text);
+  --muted:            var(--text-muted);
+  --line:             var(--border);
+
+  --gray-50:          #162033;
+  --gray-100:         #1b273d;
+  --gray-200:         #28354d;
+  --gray-300:         #364563;
+  --gray-400:         #64748b;
+  --gray-500:         #94a3b8;
+  --gray-600:         #cbd5e1;
+  --gray-700:         #e2e8f0;
+  --gray-800:         #f1f5f9;
+
+  --shadow-sm:        0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md:        0 6px 18px rgba(0, 0, 0, 0.40);
+  --shadow-lg:        0 12px 32px rgba(0, 0, 0, 0.50);
+  --shadow-xl:        0 20px 50px rgba(0, 0, 0, 0.60);
+  --kt-shadow-soft:   0 6px 20px rgba(0, 0, 0, 0.36);
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+/* ── 2. Header Surface, Avatar Button & Account Dropdown ─────────────────────── */
+.app-header,
+.header-logo-band,
+.header-navbar,
+.mobile-bottom-nav {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.user-avatar-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.user-avatar-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--brand-navy);
+  color: #ffffff;
+  border: 2px solid var(--border);
+  box-shadow: 0 2px 8px rgba(23, 50, 95, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 800;
+  font-family: inherit;
+  letter-spacing: 0.04em;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  padding: 0;
+}
+
+.user-avatar-btn:hover {
+  transform: scale(1.04);
+  box-shadow: 0 4px 12px rgba(23, 50, 95, 0.30);
+}
+
+.user-avatar-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.user-menu-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 248px;
+  max-width: calc(100vw - 24px);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  z-index: 1000;
+  padding: 8px;
+  animation: ktMenuFadeIn 0.14s ease-out;
+}
+
+@keyframes ktMenuFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.user-menu-header {
+  padding: 8px 10px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface-subtle);
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
+
+.user-menu-avatar-large {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--brand-navy);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.user-menu-meta {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.user-menu-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-menu-email {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-menu-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 6px 2px;
+}
+
+.user-menu-item {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.user-menu-item:hover,
+.user-menu-item:focus-visible {
+  background: var(--surface-subtle);
+  color: var(--primary);
+  outline: none;
+}
+
+.user-menu-signout {
+  color: #dc2626;
+}
+
+.user-menu-signout:hover,
+.user-menu-signout:focus-visible {
+  background: rgba(220, 38, 38, 0.12);
+  color: #dc2626;
+}
+
+/* ── 3. Theme Toggle Row & Switch Inside Avatar Dropdown ───────────────────── */
+.user-menu-theme-item {
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.theme-menu-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.theme-menu-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.theme-mode-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.theme-switch-track {
+  position: relative;
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  transition: background-color 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.theme-switch-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+  transform: translateX(0);
+  transition: transform 0.18s ease;
+}
+
+html[data-theme="dark"] .theme-switch-track {
+  background: #2563eb;
+}
+
+html[data-theme="dark"] .theme-switch-thumb {
+  transform: translateX(14px);
+}
+
+/* ── 4. Dark Mode Overrides for Header, Status Pill, Cards, Tables & Inputs ── */
+html[data-theme="dark"] .header-logo {
+  background: #ffffff;
+  padding: 5px 12px;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+}
+
+html[data-theme="dark"] .nav-btn {
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .nav-btn:hover {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .nav-btn.active {
+  color: #f87171 !important;
+}
+
+html[data-theme="dark"] .nav-btn.active::after {
+  background: #f87171;
+}
+
+html[data-theme="dark"] .btn-header-signin {
+  color: #e2e8f0;
+  border-color: #475569;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+html[data-theme="dark"] .btn-header-signin:hover {
+  background: var(--surface-subtle);
+  border-color: var(--primary);
+}
+
+html[data-theme="dark"] .user-avatar-btn {
+  background: #2563eb;
+  border-color: #475569;
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.35);
+}
+
+html[data-theme="dark"] .user-menu-avatar-large {
+  background: #2563eb;
+}
+
+html[data-theme="dark"] .user-menu-signout {
+  color: #f87171;
+}
+
+html[data-theme="dark"] .user-menu-signout:hover,
+html[data-theme="dark"] .user-menu-signout:focus-visible {
+  background: rgba(248, 113, 113, 0.16);
+  color: #fca5a5;
+}
+
+/* Database status pill contrast in dark mode */
+html[data-theme="dark"] .header-db-pill.status-pill-connected {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+html[data-theme="dark"] .header-db-pill.status-pill-connected .status-dot {
+  background: #34d399;
+  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.28);
+}
+
+html[data-theme="dark"] .header-db-pill.status-pill-slow {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fcd34d;
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+html[data-theme="dark"] .header-db-pill.status-pill-slow .status-dot {
+  background: #fbbf24;
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.25);
+}
+
+html[data-theme="dark"] .header-db-pill.status-pill-disconnected {
+  background: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+html[data-theme="dark"] .header-db-pill.status-pill-disconnected .status-dot {
+  background: #f87171;
+  box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.25);
+}
+
+/* Cards, panels, modals, toasts */
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .kt-card,
+html[data-theme="dark"] .kt-sticky-bar,
+html[data-theme="dark"] .kt-dropdown-menu,
+html[data-theme="dark"] .kt-dropdown-trigger,
+html[data-theme="dark"] .quote-form-card,
+html[data-theme="dark"] .trip-summary-card,
+html[data-theme="dark"] .quote-result-card,
+html[data-theme="dark"] .saved-quotes-view,
+html[data-theme="dark"] .sq-empty-card,
+html[data-theme="dark"] .admin-login-card,
+html[data-theme="dark"] .admin-card,
+html[data-theme="dark"] .pr-card,
+html[data-theme="dark"] .pr-pc-table-card,
+html[data-theme="dark"] .pr-mobile-plan-card,
+html[data-theme="dark"] .pr-company-block-card,
+html[data-theme="dark"] .settings-card,
+html[data-theme="dark"] .settings-auth-required-card,
+html[data-theme="dark"] .visa-add-card,
+html[data-theme="dark"] .visa-link-card,
+html[data-theme="dark"] .personal-card,
+html[data-theme="dark"] .personal-empty-state,
+html[data-theme="dark"] .personal-modal,
+html[data-theme="dark"] .personal-drawer,
+html[data-theme="dark"] .personal-add-menu,
+html[data-theme="dark"] .step-card,
+html[data-theme="dark"] .modal,
+html[data-theme="dark"] .modal-card,
+html[data-theme="dark"] .confirm-modal-card,
+html[data-theme="dark"] .toast,
+html[data-theme="dark"] #profileViewApp > section,
+html[data-theme="dark"] .dash-stat-card,
+html[data-theme="dark"] .dash-chart-card {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text);
+}
+
+html[data-theme="dark"] .card-header,
+html[data-theme="dark"] .modal-header,
+html[data-theme="dark"] .modal-footer,
+html[data-theme="dark"] .quote-form-actions,
+html[data-theme="dark"] .cmc-header,
+html[data-theme="dark"] .cmc-actions,
+html[data-theme="dark"] .pr-modal-header,
+html[data-theme="dark"] .pr-modal-footer {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+
+html[data-theme="dark"] .cmc-actions,
+html[data-theme="dark"] .pr-modal-footer,
+html[data-theme="dark"] .auto-delete-disclaimer,
+html[data-theme="dark"] .age-display,
+html[data-theme="dark"] .quote-id-chip {
+  background: var(--surface-subtle) !important;
+  border-color: var(--border) !important;
+  color: var(--text);
+}
+
+html[data-theme="dark"] .region-option label {
+  background: var(--surface-subtle);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html[data-theme="dark"] .region-option input:checked + label {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+/* Readable headings, labels & text in dark mode */
+html[data-theme="dark"] .page-title,
+html[data-theme="dark"] .card-title,
+html[data-theme="dark"] .modal-title,
+html[data-theme="dark"] .cmc-title,
+html[data-theme="dark"] .step-title,
+html[data-theme="dark"] .personal-title,
+html[data-theme="dark"] .admin-login-title,
+html[data-theme="dark"] .settings-title,
+html[data-theme="dark"] .status-summary-big-title,
+html[data-theme="dark"] .kt-card-title,
+html[data-theme="dark"] .sq-customer-name,
+html[data-theme="dark"] .sq-plan-text,
+html[data-theme="dark"] .tsc-cust-name,
+html[data-theme="dark"] .tsc-fact-val,
+html[data-theme="dark"] .age-display-num,
+html[data-theme="dark"] .toast-text {
+  color: var(--text);
+}
+
+html[data-theme="dark"] .form-label,
+html[data-theme="dark"] .field-label,
+html[data-theme="dark"] .dyn-label,
+html[data-theme="dark"] .cmc-desc,
+html[data-theme="dark"] .sq-sub-text,
+html[data-theme="dark"] .region-name {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .page-subtitle,
+html[data-theme="dark"] .personal-subtitle,
+html[data-theme="dark"] .admin-login-subtitle,
+html[data-theme="dark"] .settings-subtitle,
+html[data-theme="dark"] .form-hint,
+html[data-theme="dark"] .region-desc {
+  color: var(--text-muted);
+}
+
+/* Inputs, selects & textareas in dark mode */
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .form-input,
+html[data-theme="dark"] .form-select,
+html[data-theme="dark"] .form-textarea,
+html[data-theme="dark"] .sq-search-input {
+  background: var(--surface-subtle) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #64748b !important;
+}
+
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] select:focus,
+html[data-theme="dark"] textarea:focus,
+html[data-theme="dark"] .form-input:focus,
+html[data-theme="dark"] .form-select:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.22) !important;
+}
+
+/* Tables in dark mode */
+html[data-theme="dark"] table {
+  color: var(--text);
+}
+
+html[data-theme="dark"] th,
+html[data-theme="dark"] .sq-table th,
+html[data-theme="dark"] .admin-table th,
+html[data-theme="dark"] .pr-table th,
+html[data-theme="dark"] .pr-plans-subtable th,
+html[data-theme="dark"] .import-preview-table th,
+html[data-theme="dark"] .import-error-table th,
+html[data-theme="dark"] .rim-table th {
+  background: var(--surface-subtle) !important;
+  color: #cbd5e1 !important;
+  border-color: var(--border) !important;
+}
+
+html[data-theme="dark"] td,
+html[data-theme="dark"] .sq-table td,
+html[data-theme="dark"] .admin-table td,
+html[data-theme="dark"] .pr-table td,
+html[data-theme="dark"] .pr-plans-subtable td,
+html[data-theme="dark"] .import-preview-table td,
+html[data-theme="dark"] .import-error-table td {
+  color: var(--text);
+  border-color: var(--border) !important;
+}
+
+html[data-theme="dark"] .sq-table tr:hover td,
+html[data-theme="dark"] .admin-table tbody tr:hover,
+html[data-theme="dark"] .pr-plans-subtable tr:hover td {
+  background: rgba(148, 163, 184, 0.08) !important;
+}
+
+/* Tabs, outline buttons & banners in dark mode */
+html[data-theme="dark"] .quotes-nav-tabs {
+  border-bottom-color: var(--border);
+}
+
+html[data-theme="dark"] .q-nav-tab {
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .q-nav-tab:hover {
+  color: #f1f5f9;
+  background: var(--surface-subtle);
+}
+
+html[data-theme="dark"] .q-nav-tab.active {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.18);
+}
+
+html[data-theme="dark"] .btn-secondary,
+html[data-theme="dark"] .btn-ghost,
+html[data-theme="dark"] .btn-view-details,
+html[data-theme="dark"] .btn-save-draft {
+  background: var(--surface-subtle);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .btn-secondary:hover,
+html[data-theme="dark"] .btn-ghost:hover {
+  background: #23324d;
+  border-color: #475569;
+}
+
+html[data-theme="dark"] .btn-outline,
+html[data-theme="dark"] .btn-select-plan {
+  color: #93c5fd;
+  border-color: #60a5fa;
+  background: transparent;
+}
+
+html[data-theme="dark"] .btn-select-plan.selected,
+html[data-theme="dark"] .btn-outline:hover {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+html[data-theme="dark"] #profileMissingBanner {
+  background: rgba(245, 158, 11, 0.14) !important;
+  border-bottom-color: rgba(251, 191, 36, 0.35) !important;
+  color: #fcd34d !important;
+}
+
+html[data-theme="dark"] .db-banner {
+  background: rgba(239, 68, 68, 0.16);
+  border-bottom-color: rgba(248, 113, 113, 0.35);
+  color: #fca5a5;
+}

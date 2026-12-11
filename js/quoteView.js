@@ -11,7 +11,8 @@ import {
   getSavedQuotes,
   resumeSavedQuote,
   deleteSavedQuote,
-  extendSavedQuote
+  extendSavedQuote,
+  isAdminAuthenticated
 } from './api.js';
 import { QuotationExporter } from './pdf-export.js';
 import { getAgencyProfile } from './profileService.js';
@@ -253,26 +254,35 @@ export class QuoteView {
 
   // ── Render Entry: Always renders Form + (if active) Results on the Same Page ──
   render() {
+    const isAdmin = isAdminAuthenticated();
+    if (!isAdmin) {
+      this.state.activeMainTab = 'new_quote';
+      this.state.pendingResumeConfirm = null;
+    }
+    const activeTab = isAdmin ? this.state.activeMainTab : 'new_quote';
+
     return `
       <div class="quote-single-page ${this.state.hasResults ? 'has-results' : ''}">
-        <!-- Quotes Top Nav Tabs (New quotation vs Saved quotes 24h drafts) -->
-        <div class="quotes-nav-tabs" role="tablist">
-          <button type="button" class="q-nav-tab ${this.state.activeMainTab === 'new_quote' ? 'active' : ''}" id="tabNewQuote">
-            ✈️ New quotation
-          </button>
-          <button type="button" class="q-nav-tab ${this.state.activeMainTab === 'saved_quotes' ? 'active' : ''}" id="tabSavedQuotes">
-            📁 Saved drafts (24h)
-            ${this.state.savedQuotesCount ? `<span class="q-nav-badge">${this.state.savedQuotesCount}</span>` : ''}
-          </button>
-        </div>
+        ${isAdmin ? `
+          <!-- Quotes Top Nav Tabs (New quotation vs Saved quotes 24h drafts — Admin Only) -->
+          <div class="quotes-nav-tabs" role="tablist">
+            <button type="button" class="q-nav-tab ${activeTab === 'new_quote' ? 'active' : ''}" id="tabNewQuote">
+              ✈️ New quotation
+            </button>
+            <button type="button" class="q-nav-tab ${activeTab === 'saved_quotes' ? 'active' : ''}" id="tabSavedQuotes">
+              📁 Saved drafts (24h)
+              ${this.state.savedQuotesCount ? `<span class="q-nav-badge">${this.state.savedQuotesCount}</span>` : ''}
+            </button>
+          </div>
 
-        <!-- 24-Hour Auto-Delete Disclaimer -->
-        <div class="auto-delete-disclaimer" role="note">
-          <span class="info-icon">ℹ️</span>
-          <span>Saved quotes and their details are deleted automatically after 24 hours.</span>
-        </div>
+          <!-- 24-Hour Auto-Delete Disclaimer (Admin Only) -->
+          <div class="auto-delete-disclaimer" role="note">
+            <span class="info-icon">ℹ️</span>
+            <span>Saved quotes and their details are deleted automatically after 24 hours.</span>
+          </div>
+        ` : ''}
 
-        ${this.state.activeMainTab === 'saved_quotes'
+        ${activeTab === 'saved_quotes'
           ? this._renderSavedQuotesSection()
           : `
             <!-- TOP SECTION: QUOTE FORM -->
@@ -289,7 +299,7 @@ export class QuoteView {
         }
 
         <!-- Modal for confirming updated premium upon resume -->
-        ${this.state.pendingResumeConfirm ? this._renderPremiumChangeModal(this.state.pendingResumeConfirm) : ''}
+        ${isAdmin && this.state.pendingResumeConfirm ? this._renderPremiumChangeModal(this.state.pendingResumeConfirm) : ''}
       </div>
     `;
   }
@@ -1132,9 +1142,6 @@ export class QuoteView {
     return `
       <button type="button" class="btn-dock-clear" id="btnClearSelectedPlans" title="Clear all selected plans">Clear</button>
       ${copyButtonsHtml}
-      <button type="button" class="btn-dock-issue" id="btnDockConfirmAndIssue" title="Start policy issuance flow for this quote" style="background:#0d6b46; color:#ffffff; border:none; border-radius:8px; padding:6px 14px; font-weight:700; font-size:13px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; transition:all 0.15s ease;">
-        🚀 Issue Policy
-      </button>
       <button type="button" class="btn-dock-issue" id="btnDockOpenIssue" title="Go to Issue details to prepare and share policy request" style="background:#1b3a6b; color:#ffffff; border:none; border-radius:8px; padding:6px 12px; font-weight:700; font-size:13px; cursor:pointer; display:inline-flex; align-items:center; gap:5px; transition:all 0.15s ease;">
         📝 Issue Details
       </button>
@@ -1414,6 +1421,14 @@ export class QuoteView {
   // SAVED QUOTES (24-HOUR DRAFTS) LOGIC
   // ═══════════════════════════════════════════════════════════════════════════
   async _loadSavedQuotes() {
+    if (!isAdminAuthenticated()) {
+      this.state.activeMainTab = 'new_quote';
+      this.state.savedQuotesList = [];
+      this.state.savedQuotesCount = 0;
+      this.state.savedQuotesLoading = false;
+      this._refresh();
+      return;
+    }
     this.state.savedQuotesLoading = true;
     this._refresh();
     try {
@@ -1551,6 +1566,11 @@ export class QuoteView {
     }
 
     if (e.target.closest('#tabSavedQuotes') || e.target.closest('#btnRefreshSavedQuotes')) {
+      if (!isAdminAuthenticated()) {
+        this.state.activeMainTab = 'new_quote';
+        this._refresh();
+        return;
+      }
       this.state.activeMainTab = 'saved_quotes';
       await this._loadSavedQuotes();
       return;
@@ -1710,8 +1730,8 @@ export class QuoteView {
       return;
     }
 
-    // Confirm & Issue Policy button (From Dock, Selected Plan Strip, or Step 3)
-    if (e.target.closest('#btnConfirmAndIssuePolicy') || e.target.closest('#btnDockConfirmAndIssue') || e.target.closest('#btnStripIssuePolicy')) {
+    // Confirm & Issue Policy button (From Selected Plan Strip or Step 3)
+    if (e.target.closest('#btnConfirmAndIssuePolicy') || e.target.closest('#btnStripIssuePolicy')) {
       const plan = this.state.issuePlan || (this.state.selectedPlans && this.state.selectedPlans[0]);
       this._handleConfirmAndIssue(plan);
       return;
